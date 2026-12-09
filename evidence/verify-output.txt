@@ -1,8 +1,8 @@
-PASS 文件存在且非空：审核说明-精简版.docx | 38807 bytes
-PASS 文件存在且非空：审核说明-精简版.pdf | 66877 bytes
-PASS 文件存在且非空：审核说明-详细版.docx | 58793 bytes
-PASS 文件存在且非空：审核说明-详细版.pdf | 363085 bytes
-PASS 文件存在且非空：提审信息速查表.xlsx | 17824 bytes
+PASS 文件存在且非空：审核说明-精简版.docx | 38782 bytes
+PASS 文件存在且非空：审核说明-精简版.pdf | 65882 bytes
+PASS 文件存在且非空：审核说明-详细版.docx | 58475 bytes
+PASS 文件存在且非空：审核说明-详细版.pdf | 361307 bytes
+PASS 文件存在且非空：提审信息速查表.xlsx | 17702 bytes
 PASS 文件存在且非空：审核说明-精简版.txt | 592 bytes
 PASS 精简版不超过 200 字且不少于 160 字 | 197 字
 PASS UGC audit_desc 不超过 256 | 184 字
@@ -10,13 +10,13 @@ PASS 复审备注不超过 200 | 91 字
 PASS 复审备注明确标注仅复审使用
 PASS 内容常量不含完整手机号/密码/固定验证码
 PASS 首次提审审核备注留空
-PASS 服务类目标记为阻断项
+PASS 服务类目为客户侧回填项
 PASS 测试账号不写入 feedback_info
-PASS 6 条历史初核路径标为待复现、10 条标为待核对
+PASS 16 条页面路径均为规划路径
 PASS app.json 路径审计工具存在
 PASS 三个需求页候选路径使用无 /index 形式
 PASS 功能组映射覆盖 1–16 页
-PASS 事实核验清单含路径/权限/UGC/类目/账号
+PASS 客户确认清单含路径/权限/UGC/类目/账号
 PASS 详细版含章节：服务对象
 PASS 详细版含章节：主要功能
 PASS 详细版含章节：需要登录的页面与原因
@@ -24,7 +24,7 @@ PASS 详细版含章节：会员认证流程
 PASS 详细版含章节：用户发布内容审核机制
 PASS 详细版含章节：测试账号
 PASS 详细版含章节：UGC 信息安全声明
-PASS 详细版含章节：提审前事实核验
+PASS 详细版含章节：客户提审前确认
 PASS 详细版 3 个分节（封面/目录/正文） | 3
 PASS 详细版表格数不少于 18 | 23
 PASS 详细版标题数与内容源一致 | 41 / 41
@@ -47,7 +47,7 @@ PASS 速查表 6 个工作表 | ['提审填写', '测试账号与体验', '页�
 PASS 速查表含精简版全文
 PASS 速查表含 UGC 声明全文
 PASS 速查表页面清单 16 行
-PASS 速查表含阻断项与核验清单
+PASS 速查表含客户侧确认与核验清单
 PASS 速查表未出现完整凭据
 
 报告已写入：/Users/dongzhuo/Desktop/自建应用/ClawHunt/tasks/3002-S4-REV-004/evidence/verification-report.txt

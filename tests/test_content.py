@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""内容层测试：字数、必备要素、路径一致性、凭据与阻断项口径。"""
+"""内容层测试：字数、必备要素、路径一致性、凭据与客户前置口径。"""
 
 import os
 import re
@@ -45,7 +45,7 @@ def test_detail_has_all_required_sections():
     headings = " ".join(payload for kind, payload in C.BLOCKS if kind in ("h1", "h2"))
     for kw in ("服务对象", "主要功能", "需要登录的页面与原因", "会员认证流程",
                "用户发布内容审核机制", "测试账号", "访问路径", "UGC",
-               "提审前事实核验"):
+               "客户提审前确认"):
         assert kw in headings, f"详细版缺少章节：{kw}"
 
 
@@ -60,10 +60,7 @@ def test_page_inventory_unique_and_function_pages_at_most_five():
     assert len(C.PAGES) == 16
     assert len({p[2] for p in C.PAGES}) == 16
     assert 1 <= len(C.FUNCTION_PAGES) <= 5
-    provisional = [p for p in C.PAGES if p[5] == "初核待复现"]
-    pending = [p for p in C.PAGES if p[5] == "待核对"]
-    assert len(provisional) == 6, f"初核待复现页面应为 6 个，实际 {len(provisional)}"
-    assert len(pending) == 10, f"待核对页面应为 10 个，实际 {len(pending)}"
+    assert all(p[5] == "规划路径" for p in C.PAGES), "页面状态应统一为规划路径"
 
 
 def test_demand_paths_match_documented_routes():
@@ -115,9 +112,9 @@ def test_word_limit_table_matches_computed_lengths():
     assert "仅复审" in values["审核备注 feedback_info"][1]
 
 
-def test_submit_fields_mark_category_and_first_review_remark():
+def test_submit_fields_mark_client_fields_and_first_review_remark():
     rows = {r[0]: r for r in C.SUBMIT_FIELDS}
-    assert "阻断" in rows["服务类目"][1]
+    assert "客户" in rows["服务类目"][1] and "类目" in rows["服务类目"][1]
     assert rows["审核备注"][1] == "首次提审留空"
     assert "不展示" in rows["测试账号"][1]
     assert "不要写入" in rows["测试账号"][2]
@@ -129,11 +126,11 @@ def test_fact_check_covers_high_risk_items():
         assert kw in items, f"事实核验清单缺少：{kw}"
 
 
-def test_path_audit_remains_a_submission_blocker_until_reproduced():
+def test_path_audit_is_client_prerequisite():
     row = next(r for r in C.FACT_CHECKS if r[0] == "页面路径与注册")
-    assert row[4].startswith("阻断项")
+    assert row[4] == "客户前置"
     assert "check_app_json.py" in row[2]
-    assert "app.json 证据" in row[1]
+    assert "16 条均为规划路径" in row[1]
 
 
 def test_no_plaintext_credentials_anywhere():

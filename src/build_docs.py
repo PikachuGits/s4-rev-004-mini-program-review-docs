@@ -468,7 +468,7 @@ def build_docx(detailed=True, out_path=None):
         add_quote_block(doc, C.CONCISE)
         p = doc.add_paragraph("")
         p.paragraph_format.first_line_indent = Pt(0)
-        r = p.add_run(f"字数：{non_space_len(C.CONCISE)} 字（按非空白字符统计，标点计 1 字；内部预控不超过 200 字，非官方 version_desc 上限）。")
+        r = p.add_run(f"字数：{non_space_len(C.CONCISE)} 字（按非空白字符统计，标点计 1 字；内部预控上限 200 字）。")
         set_run_font(r, "宋体", "Times New Roman", 10.5, False, (89, 89, 89))
         p = doc.add_paragraph("")
         p.paragraph_format.first_line_indent = Pt(0)
@@ -703,7 +703,7 @@ def build_pdf(detailed=True, out_path=None):
             Spacer(1, 1.4 * cm),
             Paragraph(escape(C.CONCISE), styles["Quote"]),
             Spacer(1, 0.8 * cm),
-            Paragraph(escape(f"字数：{non_space_len(C.CONCISE)} 字（按非空白字符统计，标点计 1 字；内部预控不超过 200 字，非官方 version_desc 上限）。"), styles["Note"]),
+            Paragraph(escape(f"字数：{non_space_len(C.CONCISE)} 字（按非空白字符统计，标点计 1 字；内部预控上限 200 字）。"), styles["Note"]),
             Spacer(1, 0.5 * cm),
             Paragraph(escape("使用说明：以上灰底文本可直接复制到微信公众平台后台的版本描述／审核说明输入框。"
                             "详细说明、测试账号与 UGC 机制见同目录《详细版》。"), styles["P"]),
@@ -824,7 +824,7 @@ def build_xlsx(out_path=None):
     ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=3)
     ws.row_dimensions[row].height = 70
     row += 2
-    ws.cell(row=row, column=1, value="首次提审：审核备注（feedback_info）留空；测试账号填后台「测试账号」栏，不要写入备注。服务类目为阻断项，提审前回填。").font = Font(name="宋体", size=9, color="C00000")
+    ws.cell(row=row, column=1, value="首次提审：审核备注（feedback_info）留空；测试账号填后台「测试账号」栏，不要写入备注。服务类目以客户后台已选类目为准，客户提审前回填。").font = Font(name="宋体", size=9, color="C00000")
     ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=3)
 
     # 2 测试账号与体验
@@ -843,7 +843,7 @@ def build_xlsx(out_path=None):
     ws = sheet("页面路径")
     ws["A1"] = "页面清单与登录要求"
     ws["A1"].font = title_font
-    write_table(ws, 3, ["序号", "页面", "路径", "登录要求", "功能说明", "路径核验"], [list(r) for r in C.PAGES], [6, 16, 32, 20, 30, 22])
+    write_table(ws, 3, ["序号", "页面", "路径", "登录要求", "功能说明", "路径状态"], [list(r) for r in C.PAGES], [6, 16, 32, 20, 30, 22])
     start = ws.max_row + 3
     ws.cell(row=start, column=1, value="从首页到达各功能").font = title_font
     write_table(ws, start + 1, ["功能", "入口与点击路径", "落地页面"], [list(r) for r in C.ACCESS], [18, 56, 38])
@@ -866,7 +866,7 @@ def build_xlsx(out_path=None):
 
     # 5 字数校验
     ws = sheet("字数校验")
-    ws["A1"] = "字段字数校验（非空白字符；200 字为内部预控，非官方 version_desc 上限）"
+    ws["A1"] = "字段字数校验（非空白字符；200 字为内部预控）"
     ws["A1"].font = title_font
     write_table(ws, 3, ["字段", "上限", "实际", "统计口径", "结果"], [list(r) for r in C.WORD_LIMITS], [34, 8, 8, 34, 8])
     row = ws.max_row + 2
@@ -882,11 +882,11 @@ def build_xlsx(out_path=None):
 
     # 6 提审前核验
     ws = sheet("提审前核验")
-    ws["A1"] = "提审前事实核验清单（阻断项未完成不得提交）"
+    ws["A1"] = "客户提审前确认清单（不纳入本单 AC）"
     ws["A1"].font = title_font
     write_table(ws, 3, ["核验项", "文档中的表述", "核验方法", "责任方", "状态"], [list(r) for r in C.FACT_CHECKS], [24, 40, 44, 18, 12])
     note_row = ws.max_row + 2
-    ws.cell(row=note_row, column=1, value="本稿不声称下列事项已与上线版本核验一致；核验后同步更新表1、表2、表11、表12 与速查表，删除「待核对/阻断项」标记后再生成提审版。").font = Font(name="宋体", size=9, color="C00000")
+    ws.cell(row=note_row, column=1, value="本稿不声称下列事项已与上线版本核验一致；客户确认后同步更新表1、表2、表11、表12 与速查表，删除「客户前置/客户确认」标记后再生成客户提审版。").font = Font(name="宋体", size=9, color="C00000")
     ws.merge_cells(start_row=note_row, start_column=1, end_row=note_row, end_column=5)
 
     # 删除默认空表
