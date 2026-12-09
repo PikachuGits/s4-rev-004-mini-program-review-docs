@@ -1,0 +1,9 @@
+[project]
+name = "s4-rev-004-mini-program-review-docs"
+version = "1.0.0"
+description = "会员空间小程序 1.0.0 提审审核说明（精简版＋详细版）与提审速查表"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
