@@ -67,10 +67,12 @@ rows = {r[0]: r for r in C.SUBMIT_FIELDS}
 check("首次提审审核备注留空", rows["审核备注"][1] == "首次提审留空")
 check("服务类目标记为阻断项", "阻断" in rows["服务类目"][1])
 check("测试账号不写入 feedback_info", "不要写入" in rows["测试账号"][2])
-check("已核对页面 6 个、待核对 10 个",
-      sum(1 for p in C.PAGES if p[5].startswith("已核对")) == 6 and
+check("6 条历史初核路径标为待复现、10 条标为待核对",
+      sum(1 for p in C.PAGES if p[5] == "初核待复现") == 6 and
       sum(1 for p in C.PAGES if p[5] == "待核对") == 10)
-check("需求页面路径与已知 app.json 一致",
+check("app.json 路径审计工具存在",
+      os.path.isfile(os.path.join(ROOT, "scripts", "check_app_json.py")))
+check("三个需求页候选路径使用无 /index 形式",
       all(p in {x[2] for x in C.PAGES} for p in ("pages/demand/publish", "pages/demand/auditing", "pages/demand/mine")))
 check("功能组映射覆盖 1–16 页",
       set(int(x) for _, _, nums, _ in C.GROUP_MAP for x in re.findall(r"\d+", nums)) == set(range(1, 17)))
@@ -152,11 +154,11 @@ for f in required_files:
     digests.append((f, sha256(p), os.path.getsize(p)))
 
 report_lines = []
-report_lines.append("S4-REV-004 提审审核说明 · 交付物校验报告（V1.1 复核稿）")
+report_lines.append("S4-REV-004 提审审核说明 · 交付物校验报告（V1.1-R1 本地复核增补稿）")
 report_lines.append("生成时间：%s" % datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
 report_lines.append("工单：ClawHunt #3002")
 report_lines.append("")
-report_lines.append("一、校验结果")
+report_lines.append("一、交付包自动校验")
 for name, ok, detail in checks:
     report_lines.append("%s %s%s" % ("PASS" if ok else "FAIL", name, (" | " + detail) if detail else ""))
 report_lines.append("")
@@ -166,14 +168,23 @@ report_lines.append("UGC audit_desc：%d 字（官方 ≤256）" % nlen(C.UGC_DE
 report_lines.append("复审备注 feedback_info：%d 字（官方 ≤200；仅上个版本被驳回时使用）" % nlen(C.FEEDBACK))
 report_lines.append("统计方式：非空白字符，标点计 1 字。")
 report_lines.append("")
-report_lines.append("三、文件摘要（SHA-256）")
+report_lines.append("三、提审准备状态（不属于包内自动校验）")
+blocker_count = sum(1 for row in C.FACT_CHECKS if row[4].startswith("阻断项"))
+unresolved_count = sum(1 for row in C.FACT_CHECKS if row[4] not in ("已核验", "通过"))
+report_lines.append("状态：BLOCKED — %d 个阻断项；%d 项事实仍未核验。" % (blocker_count, unresolved_count))
+report_lines.append("阻断项：服务类目、审核专用账号、页面路径最终 app.json 审计。")
+report_lines.append("最终 app.json 未随公开仓库提供，因此本报告没有声称已验证路由。")
+report_lines.append("取得最终 app.json 后执行：.venv/bin/python scripts/check_app_json.py <最终app.json路径>")
+report_lines.append("完成附录D核验并留存证据后，才可生成 READY FOR FINAL SUBMISSION REVIEW 版本；本稿供用户复核阻断项。")
+report_lines.append("")
+report_lines.append("四、文件摘要（SHA-256）")
 for f, h, size in digests:
     report_lines.append("%s | %d bytes | %s" % (f, size, h))
 report_lines.append("")
 failed = [c for c in checks if not c[1]]
-report_lines.append("四、结论")
-report_lines.append("校验项：%d，通过 %d，失败 %d。" % (len(checks), len(checks) - len(failed), len(failed)))
-report_lines.append("全部通过。" if not failed else "未通过 %d 项，请检查上方 FAIL。" % len(failed))
+report_lines.append("五、自动校验结论")
+report_lines.append("自动校验项：%d，通过 %d，失败 %d。" % (len(checks), len(checks) - len(failed), len(failed)))
+report_lines.append("交付包自动校验全部通过；这不代表提审条件已满足。" if not failed else "自动校验未通过 %d 项，请检查上方 FAIL。" % len(failed))
 
 out = os.path.join(EVID, "verification-report.txt")
 with open(out, "w", encoding="utf-8") as fh:

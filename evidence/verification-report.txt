@@ -1,13 +1,13 @@
-S4-REV-004 提审审核说明 · 交付物校验报告（V1.1 复核稿）
-生成时间：2026-12-09 13:10:14
+S4-REV-004 提审审核说明 · 交付物校验报告（V1.1-R1 本地复核增补稿）
+生成时间：2026-12-09 14:38:32
 工单：ClawHunt #3002
 
-一、校验结果
+一、交付包自动校验
 PASS 文件存在且非空：审核说明-精简版.docx | 38807 bytes
 PASS 文件存在且非空：审核说明-精简版.pdf | 66877 bytes
-PASS 文件存在且非空：审核说明-详细版.docx | 58507 bytes
-PASS 文件存在且非空：审核说明-详细版.pdf | 361104 bytes
-PASS 文件存在且非空：提审信息速查表.xlsx | 17731 bytes
+PASS 文件存在且非空：审核说明-详细版.docx | 58796 bytes
+PASS 文件存在且非空：审核说明-详细版.pdf | 363148 bytes
+PASS 文件存在且非空：提审信息速查表.xlsx | 17823 bytes
 PASS 文件存在且非空：审核说明-精简版.txt | 592 bytes
 PASS 精简版不超过 200 字且不少于 160 字 | 197 字
 PASS UGC audit_desc 不超过 256 | 184 字
@@ -17,8 +17,9 @@ PASS 内容常量不含完整手机号/密码/固定验证码
 PASS 首次提审审核备注留空
 PASS 服务类目标记为阻断项
 PASS 测试账号不写入 feedback_info
-PASS 已核对页面 6 个、待核对 10 个
-PASS 需求页面路径与已知 app.json 一致
+PASS 6 条历史初核路径标为待复现、10 条标为待核对
+PASS app.json 路径审计工具存在
+PASS 三个需求页候选路径使用无 /index 形式
 PASS 功能组映射覆盖 1–16 页
 PASS 事实核验清单含路径/权限/UGC/类目/账号
 PASS 详细版含章节：服务对象
@@ -60,14 +61,21 @@ UGC audit_desc：184 字（官方 ≤256）
 复审备注 feedback_info：91 字（官方 ≤200；仅上个版本被驳回时使用）
 统计方式：非空白字符，标点计 1 字。
 
-三、文件摘要（SHA-256）
-审核说明-精简版.docx | 38807 bytes | 55c8c61046909e250b646e67906def0b66792b34bc512140f6978a9cc0d9dc26
-审核说明-精简版.pdf | 66877 bytes | 7f7e1edd2d3e98f514c36b7554e9a215970adf2a4711d8fca8b2199e9a614b53
-审核说明-详细版.docx | 58507 bytes | 0be2e76e9619a73e2def90b37890ba80a2fe94f6ffc8bbae01bea5a1d92fd417
-审核说明-详细版.pdf | 361104 bytes | 6afcd9d877ab237f2b45bdfb4a8ba10cb5a5322b56f814839a61c2084ee142cf
-提审信息速查表.xlsx | 17731 bytes | 48f48e54030a5b9e7bdbdff78a2451c3982842eb29b3fbf20a4608efa3bedb3d
+三、提审准备状态（不属于包内自动校验）
+状态：BLOCKED — 3 个阻断项；11 项事实仍未核验。
+阻断项：服务类目、审核专用账号、页面路径最终 app.json 审计。
+最终 app.json 未随公开仓库提供，因此本报告没有声称已验证路由。
+取得最终 app.json 后执行：.venv/bin/python scripts/check_app_json.py <最终app.json路径>
+完成附录D核验并留存证据后，才可生成 READY FOR FINAL SUBMISSION REVIEW 版本；本稿供用户复核阻断项。
+
+四、文件摘要（SHA-256）
+审核说明-精简版.docx | 38807 bytes | 584cd59dbfd4676ea1ecc69b34385be68ccddd81abd3f376228ad6f66e9f958d
+审核说明-精简版.pdf | 66877 bytes | e0ad5b92c6335bf2b16b9eb6a34d1b8282eeadae1c6a4ee6bdfb7b232880c1fb
+审核说明-详细版.docx | 58796 bytes | 6bda45b116c99638ffe0e37a21c86349f57c8c03c91dac92aecd2a9da39975e3
+审核说明-详细版.pdf | 363148 bytes | a6d91705fd306cd6dfa3d2d304bf714d50e7c9fa4e63452cc6a1dc239736891c
+提审信息速查表.xlsx | 17823 bytes | e5583afb47881eddcdccb97e02b04176faa0e9327c18b2242cde63f5bfebe73b
 审核说明-精简版.txt | 592 bytes | 5edfeb4a1f13808e6e72d3c3af59f5dd76a079347fcc5ca1e1444561d718950a
 
-四、结论
-校验项：50，通过 50，失败 0。
-全部通过。
+五、自动校验结论
+自动校验项：51，通过 51，失败 0。
+交付包自动校验全部通过；这不代表提审条件已满足。
