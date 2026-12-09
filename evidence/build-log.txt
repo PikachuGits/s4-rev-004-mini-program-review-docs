@@ -1,9 +1,9 @@
 concise chars: 197
 ugc chars: 184
 feedback chars: 91
-built: /Users/dongzhuo/Desktop/自建应用/ClawHunt/tasks/3002-S4-REV-004/docs/审核说明-详细版.docx 58796 bytes
+built: /Users/dongzhuo/Desktop/自建应用/ClawHunt/tasks/3002-S4-REV-004/docs/审核说明-详细版.docx 58793 bytes
 built: /Users/dongzhuo/Desktop/自建应用/ClawHunt/tasks/3002-S4-REV-004/docs/审核说明-精简版.docx 38807 bytes
-built: /Users/dongzhuo/Desktop/自建应用/ClawHunt/tasks/3002-S4-REV-004/docs/审核说明-详细版.pdf 363148 bytes
+built: /Users/dongzhuo/Desktop/自建应用/ClawHunt/tasks/3002-S4-REV-004/docs/审核说明-详细版.pdf 363085 bytes
 built: /Users/dongzhuo/Desktop/自建应用/ClawHunt/tasks/3002-S4-REV-004/docs/审核说明-精简版.pdf 66877 bytes
-built: /Users/dongzhuo/Desktop/自建应用/ClawHunt/tasks/3002-S4-REV-004/docs/提审信息速查表.xlsx 17823 bytes
+built: /Users/dongzhuo/Desktop/自建应用/ClawHunt/tasks/3002-S4-REV-004/docs/提审信息速查表.xlsx 17824 bytes
 built: /Users/dongzhuo/Desktop/自建应用/ClawHunt/tasks/3002-S4-REV-004/docs/审核说明-精简版.txt 592 bytes

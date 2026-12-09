@@ -154,7 +154,7 @@ for f in required_files:
     digests.append((f, sha256(p), os.path.getsize(p)))
 
 report_lines = []
-report_lines.append("S4-REV-004 提审审核说明 · 交付物校验报告（V1.1-R1 本地复核增补稿）")
+report_lines.append("S4-REV-004 提审审核说明 · 交付物校验报告（V1.1-R1 复核增补稿）")
 report_lines.append("生成时间：%s" % datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
 report_lines.append("工单：ClawHunt #3002")
 report_lines.append("")

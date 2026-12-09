@@ -1,8 +1,8 @@
 PASS 文件存在且非空：审核说明-精简版.docx | 38807 bytes
 PASS 文件存在且非空：审核说明-精简版.pdf | 66877 bytes
-PASS 文件存在且非空：审核说明-详细版.docx | 58796 bytes
-PASS 文件存在且非空：审核说明-详细版.pdf | 363148 bytes
-PASS 文件存在且非空：提审信息速查表.xlsx | 17823 bytes
+PASS 文件存在且非空：审核说明-详细版.docx | 58793 bytes
+PASS 文件存在且非空：审核说明-详细版.pdf | 363085 bytes
+PASS 文件存在且非空：提审信息速查表.xlsx | 17824 bytes
 PASS 文件存在且非空：审核说明-精简版.txt | 592 bytes
 PASS 精简版不超过 200 字且不少于 160 字 | 197 字
 PASS UGC audit_desc 不超过 256 | 184 字
